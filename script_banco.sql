@@ -11,3 +11,5 @@ CREATE TABLE leitores (id_leitor INT AUTO_INCREMENT PRIMARY KEY, nome VARCHAR(15
 CREATE TABLE emprestimo (id_empretimo INT AUTO_INCREMENT PRIMARY KEY, id_livro INT, id_leitor INT, data_emprestimo DATE, data_prevista DATE, data_devolucao DATE, statu VARCHAR(20), FOREIGN KEY (id_livro) REFERENCES livros(id_livro), FOREIGN KEY (id_leitor) REFERENCES leitores(id_leitor));
 
 CREATE TABLE usuarios (id_usuario INT AUTO_INCREMENT PRIMARY KEY, nome VARCHAR(100), logins VARCHAR(50), senha VARCHAR(255));
+
+INSERT INTO usuarios(nome, logins, senha) VALUES("abc","abc",123);

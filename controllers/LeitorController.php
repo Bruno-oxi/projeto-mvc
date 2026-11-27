@@ -1,5 +1,5 @@
 <?php
-require_once '/../models/LeitorModel.php';
+require_once __DIR__ .'/../models/LeitorModel.php';
 
 class LeitorController {
     private $leitorModel;
@@ -11,7 +11,7 @@ class LeitorController {
     // Verifica se o usuário está autenticado
     private function verificarAutenticacao() {
         if (!isset($_SESSION['usuario'])) {
-            header('Location: index.php?rota=login');
+            header('Location: index.php?rota=logins');
             exit;
         }
     }

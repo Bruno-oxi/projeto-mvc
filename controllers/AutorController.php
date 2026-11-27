@@ -1,5 +1,5 @@
 <?php
-require_once  '/../models/AutorModel.php';
+require_once  __DIR__ . '/../models/AutorModel.php';
 
 class AutorController {
     private $autorModel;
@@ -11,7 +11,7 @@ class AutorController {
     // Verifica se o usuário está autenticado
     private function verificarAutenticacao() {
         if (!isset($_SESSION['usuario'])) {
-            header('Location: index.php?rota=login');
+            header('Location: index.php?rota=logins');
             exit;
         }
     }
@@ -20,7 +20,7 @@ class AutorController {
     public function index() {
         $this->verificarAutenticacao();
         $autores = $this->autorModel->listarTodos();
-        require  '/../views/autores/tabela.php';
+        require  __DIR__ . '/../views/autores/tabela.php';
     }
 
     // Exibe o formulário e cadastra um autor
@@ -59,7 +59,7 @@ class AutorController {
                 }
             }
         }
-        require  '/../views/autores/formulario.php';
+        require  __DIR__ . '/../views/autores/formulario.php';
     }
 
     // Busca um autor e exibe o formulário de edição
@@ -76,7 +76,7 @@ class AutorController {
             exit;
         }
         $erro = '';
-        require  '/../views/autores/formulario.php';
+        require  __DIR__ . '/../views/autores/formulario.php';
     }
 
     // Atualiza os dados de um autor
@@ -112,7 +112,7 @@ class AutorController {
                 $erro = 'Não foi possível atualizar o autor.';
             }
         }
-        require '/../views/autores/formulario.php';
+        require __DIR__ . '/../views/autores/formulario.php';
     }
 
     // Exclui um autor

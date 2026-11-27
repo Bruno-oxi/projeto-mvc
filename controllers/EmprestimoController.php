@@ -1,7 +1,7 @@
 <?php
-require_once '/../models/EmprestimoModel.php';
-require_once '/../models/LivroModel.php';
-require_once '/../models/LeitorModel.php';
+require_once __DIR__ .'/../models/EmprestimoModel.php';
+require_once __DIR__ .'/../models/LivroModel.php';
+require_once __DIR__ .'/../models/LeitorModel.php';
 
 class EmprestimoController {
     private $emprestimoModel;
@@ -17,7 +17,7 @@ class EmprestimoController {
     // Verifica se o usuário está autenticado
     private function verificarAutenticacao() {
         if (!isset($_SESSION['usuario'])) {
-            header('Location: index.php?rota=login');
+            header('Location: index.php?rota=logins');
             exit;
         }
     }

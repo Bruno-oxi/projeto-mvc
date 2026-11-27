@@ -1,6 +1,6 @@
 <?php
-require_once  '/../models/LivroModel.php';
-require_once  '/../models/AutorModel.php';
+require_once __DIR__ .  '/../models/LivroModel.php';
+require_once __DIR__ .  '/../models/AutorModel.php';
 
 class LivroController {
     private $livroModel;
@@ -14,7 +14,7 @@ class LivroController {
     // Verifica se o usuário está autenticado
     private function verificarAutenticacao() {
         if (!isset($_SESSION['usuario'])) {
-            header('Location: index.php?rota=login');
+            header('Location: index.php?rota=logins');
             exit;
         }
     }
@@ -61,7 +61,7 @@ class LivroController {
     public function index() {
         $this->verificarAutenticacao();
         $livros = $this->livroModel->listarTodos();
-        require  '/../views/livros/tabela.php';
+        require __DIR__ .  '/../views/livros/tabela.php';
     }
 
     // Exibe o formulário e cadastra um livro
@@ -100,7 +100,7 @@ class LivroController {
                 }
             }
         }
-        require  '/../views/livros/formulario.php';
+        require __DIR__ .  '/../views/livros/formulario.php';
     }
 
     // Busca um livro e exibe o formulário de edição
@@ -118,7 +118,7 @@ class LivroController {
         }
         $autores = $this->autorModel->listarTodos();
         $erro = '';
-        require  '/../views/livros/formulario.php';
+        require __DIR__ .  '/../views/livros/formulario.php';
     }
 
     // Atualiza os dados de um livro
@@ -151,7 +151,7 @@ class LivroController {
             }
         }
         $autores = $this->autorModel->listarTodos();
-        require '/../views/livros/formulario.php';
+        require __DIR__ . '/../views/livros/formulario.php';
     }
 
     // Exclui um livro
