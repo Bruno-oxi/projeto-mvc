@@ -35,6 +35,12 @@
                     Entrar
                 </button>
             </form>
+            <div class="text-center mt-3">
+                <p class="text-muted mb-1">Ainda não possui uma conta?</p>
+                <a href="index.php?rota=cadastro">
+                    Criar uma conta
+                </a>
+            </div>
             <div class="text-center mt-4">
                 <small class="text-muted">
                     Sistema de Gerenciamento de Biblioteca

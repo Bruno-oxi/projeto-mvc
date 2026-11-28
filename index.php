@@ -12,7 +12,7 @@ require_once __DIR__ . '/controllers/EmprestimoController.php';
 $rota = $_GET['rota'] ?? 'logins';
 
 // Verifica se o usuário está autenticado
-if (!isset($_SESSION['usuario']) && $rota !== 'logins') {
+if (!isset($_SESSION['usuario']) && $rota !== 'logins' && $rota !== 'cadastro') {
     header('Location: index.php?rota=logins');
     exit;
 }
@@ -23,6 +23,11 @@ switch ($rota) {
         $controller = new AuthController();
         $controller->logins();
         break;
+    
+    case 'cadastro':
+    $controller = new AuthController();
+    $controller->cadastrar();
+    break;
 
     case 'logout':
         $controller = new AuthController();

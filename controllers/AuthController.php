@@ -16,6 +16,8 @@ class AuthController {
             exit;
         }
         $erro = '';
+        $sucesso = $_SESSION['mensagem_sucesso'] ?? '';
+        unset($_SESSION['mensagem_sucesso']);
         // Verifica se o formulário foi enviado
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $logins = trim($_POST['logins'] ?? '');
@@ -45,6 +47,52 @@ class AuthController {
         // Carrega a página de logins
         require __DIR__ .  '/../views/auth/login.php';
     }
+
+    // Exibe a página de cadastro e registra um novo usuário
+public function cadastrar() {
+    // Se já estiver logado, retorna ao Dashboard
+    if (isset($_SESSION['usuario'])) {
+        header('Location: index.php?rota=dashboard');
+        exit;
+    }
+    $erro = '';
+    // Verifica se o formulário foi enviado
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $nome = trim($_POST['nome'] ?? '');
+        $logins = trim($_POST['logins'] ?? '');
+        $senha = $_POST['senha'] ?? '';
+        $confirmarSenha = $_POST['confirmar_senha'] ?? '';
+        // Verifica se todos os campos foram preenchidos
+        if ($nome === '' || $logins === '' || $senha === '' || $confirmarSenha === '') {
+            $erro = 'Preencha todos os campos.';
+        } elseif ($senha !== $confirmarSenha) {
+            $erro = 'As senhas não são iguais.';
+        } else {
+            try {
+                // Cadastra o usuário no banco de dados
+                $this->usuarioModel->cadastrar([
+                    'nome' => $nome,
+                    'logins' => $logins,
+                    'senha' => $senha
+                ]);
+                // Salva uma mensagem para a tela de login
+                $_SESSION['mensagem_sucesso'] = 'Cadastro realizado com sucesso! Faça login.';
+                // Redireciona para o login
+                header('Location: index.php?rota=logins');
+                exit;
+            } catch (PDOException $e) {
+                error_log("Erro ao cadastrar usuário: " . $e->getMessage());
+                if ($e->getCode() == '23000') {
+                    $erro = 'Esse login já está sendo utilizado.';
+                } else {
+                    $erro = 'Não foi possível realizar o cadastro.';
+                }
+            }
+        }
+    }
+    // Carrega a página de cadastro
+    require __DIR__ . '/../views/auth/cadastro.php';
+}
 
     // Encerra a sessão do usuário
     public function logout() {
