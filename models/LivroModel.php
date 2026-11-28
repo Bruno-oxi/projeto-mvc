@@ -15,7 +15,7 @@ class LivroModel {
                            A.nome autor,
                            (L.quantidade - (
                                SELECT COUNT(*)
-                               FROM emprestimos E
+                               FROM emprestimo E
                                WHERE E.id_livro = L.id_livro
                                AND E.data_devolucao IS NULL
                            )) AS disponiveis
@@ -38,7 +38,7 @@ class LivroModel {
                            A.nome autor,
                            (L.quantidade - (
                                SELECT COUNT(*)
-                               FROM emprestimos E
+                               FROM emprestimo E
                                WHERE E.id_livro = L.id_livro
                                AND E.data_devolucao IS NULL
                            )) disponiveis
@@ -149,7 +149,7 @@ class LivroModel {
                            L.quantidade,
                            (L.quantidade - (
                                SELECT COUNT(*)
-                               FROM emprestimos E
+                               FROM emprestimo E
                                WHERE E.id_livro = L.id_livro
                                AND E.data_devolucao IS NULL
                            )) disponiveis
@@ -157,7 +157,7 @@ class LivroModel {
                     WHERE L.id_autor = A.id_autor
                     AND L.quantidade > (
                         SELECT COUNT(*)
-                        FROM emprestimos E
+                        FROM emprestimo E
                         WHERE E.id_livro = L.id_livro
                         AND E.data_devolucao IS NULL
                     )

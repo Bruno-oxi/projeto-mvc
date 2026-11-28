@@ -20,7 +20,7 @@ class LeitorController {
     public function index() {
         $this->verificarAutenticacao();
         $leitores = $this->leitorModel->listarTodos();
-        require '/../views/leitores/tabela.php';
+        require __DIR__ . '/../views/leitores/tabela.php';
     }
 
     // Exibe o formulário e cadastra um leitor
@@ -68,7 +68,7 @@ class LeitorController {
                 }
             }
         }
-        require '/../views/leitores/formulario.php';
+        require __DIR__ . '/../views/leitores/formulario.php';
     }
 
     // Busca um leitor e exibe o formulário de edição

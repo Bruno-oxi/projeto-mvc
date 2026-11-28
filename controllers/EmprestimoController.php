@@ -33,7 +33,7 @@ class EmprestimoController {
     public function index() {
         $this->verificarAutenticacao();
         $emprestimos = $this->emprestimoModel->listarTodos();
-        require '/../views/emprestimos/tabela.php';
+        require __DIR__ . '/../views/emprestimos/tabela.php';
     }
 
     // Exibe o formulário e cadastra um empréstimo
@@ -95,7 +95,7 @@ class EmprestimoController {
             // Atualiza a lista de livros disponíveis
             $livros = $this->livroModel->listarDisponiveis();
         }
-        require '/../views/emprestimos/formulario.php';
+        require __DIR__ . '/../views/emprestimos/formulario.php';
     }
 
     // Registra a devolução de um livro

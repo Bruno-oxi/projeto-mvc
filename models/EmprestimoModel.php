@@ -24,7 +24,7 @@ class EmprestimoModel {
                                WHEN E.data_prevista < CURDATE() THEN 'Atrasado'
                                ELSE 'Em andamento'
                            END AS status
-                    FROM emprestimos E, livros L, leitores R
+                    FROM emprestimo E, livros L, leitores R
                     WHERE E.id_livro = L.id_livro
                       AND E.id_leitor = R.id_leitor
                     ORDER BY E.data_emprestimo DESC";
@@ -47,7 +47,7 @@ class EmprestimoModel {
             $sql = "SELECT E.*,
                         L.titulo livro,
                         R.nome leitor
-                    FROM emprestimos E, livros L, leitores R
+                    FROM emprestimo E, livros L, leitores R
                     WHERE E.id_livro = L.id_livro
                     AND E.id_leitor = R.id_leitor
                     AND E.id_emprestimo = ?";
@@ -88,19 +88,19 @@ class EmprestimoModel {
             }
             // Conta quantos exemplares estão emprestados
             $sql = "SELECT COUNT(*) AS total
-                    FROM emprestimos
+                    FROM emprestimo
                     WHERE id_livro = ?
                       AND data_devolucao IS NULL";
             $stmt = $this->pdo->prepare($sql);
             $stmt->execute([$idLivro]);
-            $emprestimosAbertos = $stmt->fetch();
+            $emprestimoAbertos = $stmt->fetch();
             // Verifica se ainda existem exemplares disponíveis
-            if ($emprestimosAbertos['total'] >= $livro['quantidade']) {
+            if ($emprestimoAbertos['total'] >= $livro['quantidade']) {
                 throw new RuntimeException("Não existem exemplares disponíveis desse livro.");
             }
 
             // Registra o empréstimo
-            $sql = "INSERT INTO emprestimos
+            $sql = "INSERT INTO emprestimo
                     (id_livro, id_leitor, data_emprestimo, data_prevista)
                     VALUES (?, ?, ?, ?)";
             $stmt = $this->pdo->prepare($sql);
@@ -127,7 +127,7 @@ class EmprestimoModel {
     // Registra a devolução de um livro
     public function registrarDevolucao($idEmprestimo, $dataDevolucao) {
         try {
-            $sql = "UPDATE emprestimos
+            $sql = "UPDATE emprestimo
                     SET data_devolucao = ?
                     WHERE id_emprestimo = ?
                       AND data_devolucao IS NULL";
